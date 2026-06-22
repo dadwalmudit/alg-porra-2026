@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ALG Porra · World Cup 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 878 304' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M129 6 0 298h84l23-57h124l23 57h86L210 6zM132 180l37-93 38 93zM442 6h-83v292h222v-65H442zM798 226c-3 1-6 3-9 3-12 4-24 6-36 6s-23-2-33-6c-10-4-19-10-26-17-7-8-13-16-17-27-4-10-6-21-6-34s2-24 6-34c4-11 10-19 17-27 7-7 16-13 26-17 11-4 22-6 35-6 14 0 27 3 38 8 12 6 23 14 33 25l53-48c-14-17-32-31-54-40C802 5 778 0 750 0c-23 0-45 4-65 11-20 7-37 18-52 31-14 14-25 30-33 49-8 18-12 39-12 61s4 43 12 61c8 19 19 35 34 48 14 14 31 24 51 31 20 7 41 11 65 11 21 0 43-3 65-9 22-7 41-16 58-28V146h-73z' fill='%23003478'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --brand:#003478; --brand2:#016FD0; --grey:#818E98; --ink:#1c2a3a; --muted:#5c6b7d; --faint:#93a1b2;
+    --bg:#ffffff; --bg2:#f4f7fb; --panel:#ffffff; --line:#e3e9f1; --line-2:#cdd8e6;
+    --teal:#00b2a9; --orange:#ff9a2e; --coral:#ff7777;
+    --gold:#e0a12b; --silver:#9aa6b0; --bronze:#bd7b43;
+    --shadow:0 10px 26px -16px rgba(0,52,120,.32); --shadow-h:0 16px 34px -16px rgba(0,52,120,.4);
+    --r:14px; --sans:Arial,"Helvetica Neue",Helvetica,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg2);color:var(--ink);font-family:var(--sans);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 72px}
+  header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+  .topin{max-width:1180px;margin:0 auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .logo{height:30px;width:auto;display:block}
+  .brand .div{width:1px;height:26px;background:var(--line-2)}
+  .brand .name{font-weight:700;font-size:1rem;color:var(--ink)}
+  .brand .name span{color:var(--grey);font-weight:600}
+  .status{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--bg)}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--grey)}
+  .chip.snap .dot{background:var(--orange)}
+  .chip.live .dot{background:var(--teal)}
+  .metabar{max-width:1180px;margin:0 auto;padding:10px 22px 0;color:var(--muted);font-size:.8rem}
+  .metabar b{color:var(--brand);font-weight:700}
+  /* round selector */
+  .roundbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 4px}
+  .roundbar .lab{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+  .rseg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:4px;gap:4px;background:var(--bg);box-shadow:var(--shadow)}
+  .rseg button{cursor:pointer;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.86rem;font-weight:600;padding:9px 18px;border-radius:999px;transition:.15s}
+  .rseg button:hover{color:var(--brand)}
+  .rseg button.on{background:var(--brand);color:#fff}
+  .rseg button:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+  .roundnote{font-size:.78rem;color:var(--muted);margin:8px 0 0;min-height:1em}
+  .roundnote b{color:var(--brand)}
+  .eyebrow{display:flex;align-items:center;gap:14px;margin:24px 0 15px;flex-wrap:wrap}
+  .eyebrow h2{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:0}
+  .eyebrow .rule{flex:1;height:1px;background:var(--line);min-width:24px}
+  .eyebrow .note{font-size:.74rem;color:var(--faint)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;background:var(--bg)}
+  .seg button{cursor:pointer;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;padding:7px 15px;border-radius:999px;transition:.15s}
+  .seg button:hover{color:var(--brand)}
+  .seg button.on{background:var(--brand);color:#fff;font-weight:600}
+  .seg button:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+  .cards{display:grid;gap:13px}
+  .cards.office,.cards.practice{grid-template-columns:repeat(auto-fit,minmax(188px,1fr))}
+  .cards.position{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .card{position:relative;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:16px 16px 14px;color:inherit;font:inherit;transition:.16s;box-shadow:var(--shadow)}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:var(--line-2)}
+  .card:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+  .card.active{border-color:var(--accent,var(--brand));box-shadow:0 0 0 1px var(--accent,var(--brand)),var(--shadow)}
+  .card.active:after{content:"Filtering";position:absolute;top:13px;right:13px;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent,var(--brand));font-weight:700}
+  .card .head{display:flex;align-items:center;gap:10px;margin-bottom:13px;min-height:30px}
+  .card .flag{width:30px;height:21px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .card .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,#fff)}
+  .card .ic svg{width:18px;height:18px} .card .ic b{font-size:.72rem;font-weight:800}
+  .card .nm{font-weight:700;font-size:.92rem;line-height:1.12;color:var(--ink)}
+  .card .ctry{font-size:.68rem;color:var(--faint);font-weight:500}
+  .card .big{font-size:2.5rem;font-weight:800;line-height:.9;color:var(--accent,var(--brand))}
+  .card .big small{font-size:.66rem;font-weight:700;color:var(--faint);letter-spacing:.1em;margin-left:7px;text-transform:uppercase}
+  .card .sub{display:flex;gap:15px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line)}
+  .card .sub div{font-size:.66rem;color:var(--faint);text-transform:uppercase;font-weight:600}
+  .card .sub b{display:block;font-size:1.02rem;color:var(--ink);font-weight:700;margin-top:1px;text-transform:none}
+  .controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 12px}
+  .fchip{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;border:1px solid var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,#fff);padding:7px 12px;border-radius:999px;font-weight:600}
+  .fchip .k{color:var(--faint);text-transform:uppercase;font-size:.62rem;letter-spacing:.08em;font-weight:700}
+  .fchip .x{cursor:pointer;color:var(--muted);font-weight:800;line-height:1}
+  .fchip .x:hover{color:var(--brand)}
+  .search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--bg);min-width:200px}
+  .search input{background:transparent;border:0;color:var(--ink);font:inherit;font-size:.85rem;width:100%;outline:none}
+  .search svg{flex:none;color:var(--faint)}
+  .count{font-size:.74rem;color:var(--faint);margin:0 0 11px;font-weight:500}
+  .board{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);box-shadow:var(--shadow)}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:620px}
+  thead th{position:sticky;top:0;background:#f0f4fa;z-index:2;text-align:left;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:13px 12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+  th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+  th.hot,td.hot{background:color-mix(in srgb,var(--brand2) 10%,#fff)}
+  thead th.hot{background:color-mix(in srgb,var(--brand2) 16%,#fff);color:var(--brand)}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:.88rem;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--bg2)}
+  tbody tr:hover td.hot{background:color-mix(in srgb,var(--brand2) 14%,#fff)}
+  .rk{font-size:1rem;font-weight:800;color:var(--muted);width:42px}
+  tr.p1 .rk{color:var(--gold)} tr.p2 .rk{color:var(--silver)} tr.p3 .rk{color:var(--bronze)}
+  tr.p1 td,tr.p2 td,tr.p3 td{background:color-mix(in srgb,var(--brand) 3%,#fff)}
+  .medal{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  tr.p1 .medal{background:var(--gold)} tr.p2 .medal{background:var(--silver)} tr.p3 .medal{background:var(--bronze)}
+  .pname{font-weight:600;color:var(--ink)}
+  .off{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.84rem}
+  .off img{width:19px;height:13px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .tag2{display:inline-block;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-weight:500}
+  .rcell{color:var(--muted);font-variant-numeric:tabular-nums}
+  .tot{font-size:1.02rem;font-weight:800;color:var(--brand2)}
+  .ex{color:var(--muted);font-variant-numeric:tabular-nums}
+  .empty{padding:40px 16px;text-align:center;color:var(--muted)}
+  footer{margin-top:24px;color:var(--faint);font-size:.76rem;line-height:1.6}
+  footer b{color:var(--muted);font-weight:700}
+  @media (max-width:980px){.colpos{display:none}}
+  @media (max-width:880px){.colprac{display:none}}
+  @media (max-width:780px){.coloff{display:none}}
+  @media (max-width:640px){.colr{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 878.11 304.07" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALG"><path d="M129.06 5.85 0 298.22 84.37 298.22 107.17 241.42 231.15 241.42 253.95 298.22 339.99 298.22 210.51 5.85 129.06 5.85ZM131.64 180.44 169.16 86.95 206.68 180.44 131.64 180.44ZM441.65 5.85 358.95 5.85 358.95 298.22 581.15 298.22 581.15 232.64 441.65 232.64 441.65 5.85ZM798.34 225.96C795.41 227.32 792.48 228.5 789.57 229.51 777.87 233.55 765.9 235.57 753.65 235.57 741.4 235.57 730.19 233.55 720.03 229.51 709.86 225.48 701.16 219.77 693.93 212.39 686.69 205.02 681.05 196.17 677.01 185.87 672.97 175.57 670.95 164.3 670.95 152.04 670.95 139.78 672.97 127.75 677.01 117.58 681.04 107.42 686.68 98.65 693.93 91.27 701.17 83.9 709.94 78.26 720.24 74.35 730.54 70.45 741.96 68.51 754.49 68.51 768.69 68.51 781.57 71.22 793.12 76.65 804.67 82.08 815.47 90.23 825.49 101.09L878.12 53.48C863.92 36.22 845.96 22.99 824.24 13.8 802.52 4.61 777.88 0.02 750.31 0.02 726.64 0.02 704.85 3.72 684.94 11.08 665.03 18.46 647.83 28.98 633.36 42.62 618.88 56.26 607.6 72.34 599.53 90.86 591.45 109.38 587.42 129.77 587.42 152.05 587.42 174.33 591.45 194.73 599.53 213.24 607.6 231.76 618.81 247.84 633.15 261.48 647.49 275.12 664.54 285.64 684.32 293.01 704.09 300.38 725.53 304.08 748.64 304.08 769.8 304.08 791.38 300.87 813.38 294.47 835.37 288.07 854.73 278.88 871.44 266.9L871.44 145.78 798.35 145.78 798.35 225.98Z" fill="#003478"/></svg>
+      <div class="div"></div>
+      <div class="name">Porra <span>· World Cup 2026</span></div>
+    </div>
+    <div class="status">
+      <span class="chip"><span class="dot"></span>Group Stage</span>
+      <span class="chip snap" id="srcChip"><span class="dot"></span><span id="srcTxt">Snapshot</span></span>
+    </div>
+  </div>
+  <div class="metabar" id="metabar"></div>
+</header>
+
+<div class="wrap">
+  <div class="roundbar">
+    <span class="lab">Round</span>
+    <div class="rseg" id="rseg">
+      <button data-r="all" class="on">All rounds</button>
+      <button data-r="1">Round 1</button>
+      <button data-r="2">Round 2</button>
+      <button data-r="3">Round 3</button>
+    </div>
+  </div>
+  <p class="roundnote" id="roundnote"></p>
+
+  <div class="eyebrow">
+    <h2>Summary</h2>
+    <div class="seg" id="seg">
+      <button data-dim="practice" class="on">By practice</button>
+      <button data-dim="position">By position</button>
+      <button data-dim="office">By office</button>
+    </div>
+    <div class="rule"></div>
+    <div class="note">ranked by average · tap to filter</div>
+  </div>
+  <div class="cards practice" id="cards"></div>
+
+  <div class="eyebrow"><h2>Leaderboard</h2><div class="rule"></div><div class="note" id="updNote"></div></div>
+  <div class="controls">
+    <div id="filterChip"></div>
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="Search a name" aria-label="Search players by name" />
+    </label>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="board"><div class="scroll"><table>
+    <thead><tr>
+      <th class="num">#</th><th>Player</th>
+      <th class="coloff">Office</th><th class="colprac">Practice</th><th class="colpos">Position</th>
+      <th class="num colr" data-col="r1">R1</th><th class="num colr" data-col="r2">R2</th><th class="num colr" data-col="r3">R3</th>
+      <th class="num" data-col="total">Total</th><th class="num">Exact</th>
+    </tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div></div>
+
+  <footer>
+    <p><b>Rounds.</b> Each group team plays three matches. Round 1 = matches 1-24, Round 2 = matches 25-48, Round 3 = matches 49-72. Only confirmed final scores are counted, oriented to the pool template's home/away designation. Use the Round buttons to rank by a single round; the summary cards and standings follow your choice. Scoring: 1 point for the result, +1 for goal difference, +1 for an exact score. Ties break on points then exact scores.</p>
+    <p id="liveHint"></p>
+  </footer>
+</div>
+
+<script>
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTeFO4o4JFcGR4U6BNFFwbjpy3cqCT41SjOx2nX_GJQDWe7S0qcc5McuzD-cugmSOnAsQo32Ae3GvO2/pub?output=csv";  // paste a published Google Sheet CSV URL to go live (columns: Name, Office, Practice, Position, R1, R2, R3 [, Exact])
+const META = {"updated": "22 June 2026", "r1": {"played": 24, "total": 24}, "r2": {"played": 16, "total": 24}, "r3": {"played": 0, "total": 24}};
+let ROWS = [{"name": "Mya Jamal Lahjouji", "office": "Barcelona", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 22, "r2": 21, "r3": 0, "e1": 3, "e2": 3, "e3": 0}, {"name": "Sabina Campos", "office": "Barcelona", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 27, "r2": 16, "r3": 0, "e1": 5, "e2": 1, "e3": 0}, {"name": "Josep Tarrech", "office": "Dubai", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 29, "r2": 12, "r3": 0, "e1": 5, "e2": 2, "e3": 0}, {"name": "David Sanchez", "office": "Brazil", "practice": "AVIATION", "position": "SR. CONSULTANT", "r1": 22, "r2": 19, "r3": 0, "e1": 3, "e2": 3, "e3": 0}, {"name": "Marcus Vinicius Birolide Almeida", "office": "Brazil", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 23, "r2": 18, "r3": 0, "e1": 4, "e2": 2, "e3": 0}, {"name": "Pablo Ortiz Haro", "office": "Mexico", "practice": "MULTIMODAL", "position": "SR. CONSULTANT", "r1": 16, "r2": 24, "r3": 0, "e1": 3, "e2": 3, "e3": 0}, {"name": "Ramy Eid", "office": "Dubai", "practice": "AVIATION", "position": "CONSULTANT", "r1": 23, "r2": 17, "r3": 0, "e1": 2, "e2": 3, "e3": 0}, {"name": "Fadi Srour", "office": "Dubai", "practice": "AVIATION", "position": "CONSULTANT", "r1": 28, "r2": 11, "r3": 0, "e1": 4, "e2": 1, "e3": 0}, {"name": "Nicolas Esaine", "office": "Madrid", "practice": "STAFF", "position": "INTERN", "r1": 22, "r2": 17, "r3": 0, "e1": 3, "e2": 2, "e3": 0}, {"name": "Tamara Gaspar", "office": "Brazil", "practice": "MULTIMODAL", "position": "SR. ENGAGEMENT MANAGER", "r1": 21, "r2": 18, "r3": 0, "e1": 2, "e2": 3, "e3": 0}, {"name": "Andres Ramos", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "SR. CONSULTANT", "r1": 22, "r2": 16, "r3": 0, "e1": 5, "e2": 2, "e3": 0}, {"name": "Jesus Muriel", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 19, "r2": 19, "r3": 0, "e1": 2, "e2": 4, "e3": 0}, {"name": "Mamour DIOUF", "office": "Dubai", "practice": "AVIATION", "position": "TEAM LEADER", "r1": 21, "r2": 17, "r3": 0, "e1": 2, "e2": 4, "e3": 0}, {"name": "Diego Cejin", "office": "Mexico", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 20, "r2": 17, "r3": 0, "e1": 5, "e2": 2, "e3": 0}, {"name": "Alejandro Gómez", "office": "Barcelona", "practice": "AVIATION", "position": "SR. ENGAGEMENT MANAGER", "r1": 18, "r2": 19, "r3": 0, "e1": 2, "e2": 4, "e3": 0}, {"name": "Guilherme Esmanhoto", "office": "Brazil", "practice": "AVIATION", "position": "PARTNER", "r1": 25, "r2": 12, "r3": 0, "e1": 4, "e2": 1, "e3": 0}, {"name": "Marc Monllonch", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "BUSINESS ANALYST", "r1": 18, "r2": 19, "r3": 0, "e1": 2, "e2": 3, "e3": 0}, {"name": "Abdelhakim Chihab", "office": "Barcelona", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 22, "r2": 14, "r3": 0, "e1": 4, "e2": 2, "e3": 0}, {"name": "Alba Freixa", "office": "Brazil", "practice": "AVIATION", "position": "SR. ENGAGEMENT MANAGER", "r1": 24, "r2": 12, "r3": 0, "e1": 5, "e2": 1, "e3": 0}, {"name": "Carolina Molero", "office": "Barcelona", "practice": "STAFF", "position": "HEAD OF STAFF", "r1": 20, "r2": 16, "r3": 0, "e1": 2, "e2": 4, "e3": 0}, {"name": "Victor Diaz", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 20, "r2": 16, "r3": 0, "e1": 3, "e2": 3, "e3": 0}, {"name": "Fernando Díaz Sanz", "office": "Madrid", "practice": "MULTIMODAL", "position": "INTERN", "r1": 18, "r2": 18, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Javier Calvo", "office": "Madrid", "practice": "AVIATION", "position": "SR. ENGAGEMENT MANAGER", "r1": 19, "r2": 17, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Mudit Dadwal", "office": "Dubai", "practice": "MULTIMODAL", "position": "SR. CONSULTANT", "r1": 22, "r2": 14, "r3": 0, "e1": 3, "e2": 1, "e3": 0}, {"name": "Fernando Hernandez", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 21, "r2": 14, "r3": 0, "e1": 3, "e2": 2, "e3": 0}, {"name": "Guillermo Solina", "office": "Barcelona", "practice": "MULTIMODAL", "position": "SR. CONSULTANT", "r1": 24, "r2": 11, "r3": 0, "e1": 5, "e2": 0, "e3": 0}, {"name": "THIAGO TURRI", "office": "Brazil", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 20, "r2": 15, "r3": 0, "e1": 3, "e2": 2, "e3": 0}, {"name": "ALEX OLIVERA", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "CONSULTANT", "r1": 19, "r2": 16, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "David Gonzalez Sampayo", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 20, "r2": 15, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Javier Roset", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "CONSULTANT", "r1": 16, "r2": 19, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Alice Pacheco", "office": "Brazil", "practice": "AVIATION", "position": "TEAM LEADER", "r1": 15, "r2": 19, "r3": 0, "e1": 2, "e2": 3, "e3": 0}, {"name": "Omar Fares", "office": "Dubai", "practice": "MULTIMODAL", "position": "SR. CONSULTANT", "r1": 21, "r2": 13, "r3": 0, "e1": 4, "e2": 1, "e3": 0}, {"name": "Fernando Mendez", "office": "Madrid", "practice": "MULTIMODAL", "position": "CONSULTANT", "r1": 25, "r2": 9, "r3": 0, "e1": 4, "e2": 0, "e3": 0}, {"name": "Tomás Camprodon", "office": "Barcelona", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 19, "r2": 15, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Dario Perez", "office": "Madrid", "practice": "AVIATION", "position": "TEAM LEADER", "r1": 16, "r2": 18, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Jenifer Bustamante", "office": "Brazil", "practice": "MULTIMODAL", "position": "ENGAGEMENT MANAGER", "r1": 23, "r2": 11, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Marcos Villanueva", "office": "Barcelona", "practice": "STAFF", "position": "KMC TECHNICIAN", "r1": 23, "r2": 11, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Oriol Estellers", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "BUSINESS ANALYST", "r1": 24, "r2": 9, "r3": 0, "e1": 4, "e2": 1, "e3": 0}, {"name": "Àlex Vallés", "office": "Barcelona", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 24, "r2": 9, "r3": 0, "e1": 4, "e2": 1, "e3": 0}, {"name": "Ivan Hellmeister", "office": "Brazil", "practice": "AVIATION", "position": "TEAM LEADER", "r1": 19, "r2": 14, "r3": 0, "e1": 3, "e2": 1, "e3": 0}, {"name": "ANA PAULA LIRIANO", "office": "Barcelona", "practice": "STAFF", "position": "TALENT ADQUISITION", "r1": 19, "r2": 14, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "Estalella Alvaro", "office": "Madrid", "practice": "AVIATION", "position": "SR. CONSULTANT", "r1": 19, "r2": 14, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "Mohamed Hassan", "office": "Saudi Arabia", "practice": "AVIATION", "position": "TEAM LEADER", "r1": 17, "r2": 16, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Vagner Stefanello", "office": "Brazil", "practice": "MULTIMODAL", "position": "CONSULTANT", "r1": 17, "r2": 16, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Adrian Galilea", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 17, "r2": 15, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Alfonso Martinez", "office": "Madrid", "practice": "AVIATION", "position": "ENGAGEMENT MANAGER", "r1": 20, "r2": 12, "r3": 0, "e1": 3, "e2": 1, "e3": 0}, {"name": "Daniel Regueiro", "office": "Barcelona", "practice": "MULTIMODAL", "position": "TEAM LEADER", "r1": 17, "r2": 15, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Asier Ruiz", "office": "Madrid", "practice": "MULTIMODAL", "position": "SR. ENGAGEMENT MANAGER", "r1": 21, "r2": 11, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Miguel San Roman", "office": "Madrid", "practice": "TRANSVERSAL", "position": "SR. CONSULTANT", "r1": 16, "r2": 16, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Alex Oller", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "BUSINESS ANALYST", "r1": 19, "r2": 13, "r3": 0, "e1": 0, "e2": 1, "e3": 0}, {"name": "Santiago Rodriguez", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 21, "r2": 11, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Andrea Fernandez", "office": "Dubai", "practice": "AVIATION", "position": "SR. CONSULTANT", "r1": 17, "r2": 14, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "Diego Quintana", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 21, "r2": 10, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Joao Pedro Fernandes", "office": "Brazil", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 16, "r2": 15, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Markel Furundarena", "office": "Barcelona", "practice": "MULTIMODAL", "position": "CONSULTANT", "r1": 17, "r2": 14, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Samer Fadous", "office": "Dubai", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 18, "r2": 13, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "Ignacio Romagosa", "office": "Madrid", "practice": "STAFF", "position": "TALENT ADQUISITION", "r1": 20, "r2": 11, "r3": 0, "e1": 2, "e2": 0, "e3": 0}, {"name": "Xabier Iglesias", "office": "Barcelona", "practice": "AVIATION", "position": "SR. ENGAGEMENT MANAGER", "r1": 13, "r2": 17, "r3": 0, "e1": 2, "e2": 3, "e3": 0}, {"name": "Arturo Medio", "office": "Madrid", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 22, "r2": 8, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Brian Martini", "office": "Brazil", "practice": "MULTIMODAL", "position": "CONSULTANT", "r1": 17, "r2": 13, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "Joan Gomez", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "SR. CONSULTANT", "r1": 21, "r2": 9, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "Pere Camps", "office": "Barcelona", "practice": "AVIATION", "position": "SR. CONSULTANT", "r1": 16, "r2": 14, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "Pol Blay", "office": "Barcelona", "practice": "MULTIMODAL", "position": "CONSULTANT", "r1": 23, "r2": 7, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Biel Mas", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 22, "r2": 8, "r3": 0, "e1": 2, "e2": 0, "e3": 0}, {"name": "Carlos de Andrés", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 16, "r2": 14, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Lorena Martinez", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 22, "r2": 8, "r3": 0, "e1": 2, "e2": 0, "e3": 0}, {"name": "Victor Thomas", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 17, "r2": 13, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Belén Martín", "office": "Madrid", "practice": "AVIATION", "position": "SR. CONSULTANT", "r1": 19, "r2": 11, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Victor Brull", "office": "Barcelona", "practice": "TRANSVERSAL", "position": "INTERN", "r1": 19, "r2": 11, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Bachar Jiblawi", "office": "Barcelona", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 18, "r2": 11, "r3": 0, "e1": 3, "e2": 1, "e3": 0}, {"name": "Sofia Capriles", "office": "Dubai", "practice": "MULTIMODAL", "position": "SR. ENGAGEMENT MANAGER", "r1": 17, "r2": 12, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Miquel Roger", "office": "Barcelona", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 18, "r2": 11, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Joao Paulo Leite", "office": "Brazil", "practice": "MULTIMODAL", "position": "INTERN", "r1": 18, "r2": 11, "r3": 0, "e1": 0, "e2": 1, "e3": 0}, {"name": "Carmen Salas", "office": "Madrid", "practice": "AVIATION", "position": "SR. CONSULTANT", "r1": 15, "r2": 13, "r3": 0, "e1": 3, "e2": 2, "e3": 0}, {"name": "Dorothy van der Ent", "office": "Dubai", "practice": "AVIATION", "position": "CONSULTANT", "r1": 15, "r2": 13, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Gabriel Guerin", "office": "Dubai", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 14, "r2": 14, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Guilherme Vilas Boas", "office": "Barcelona", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 17, "r2": 11, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Melchor Folque", "office": "Barcelona", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 14, "r2": 14, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Vladimir Coca", "office": "Dubai", "practice": "AVIATION", "position": "PRINCIPAL", "r1": 17, "r2": 11, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Alex Gonzalez", "office": "Dubai", "practice": "AVIATION", "position": "CONSULTANT", "r1": 14, "r2": 14, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Baptiste Thenezay", "office": "Barcelona", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 20, "r2": 8, "r3": 0, "e1": 0, "e2": 0, "e3": 0}, {"name": "Adrian Casado", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 14, "r2": 13, "r3": 0, "e1": 2, "e2": 2, "e3": 0}, {"name": "Ainhoa Hernandez", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 18, "r2": 9, "r3": 0, "e1": 2, "e2": 1, "e3": 0}, {"name": "André Martuscelli", "office": "Brazil", "practice": "AVIATION", "position": "TEAM LEADER", "r1": 17, "r2": 10, "r3": 0, "e1": 1, "e2": 2, "e3": 0}, {"name": "Kamal Mouawad", "office": "Dubai", "practice": "MULTIMODAL", "position": "SR. CONSULTANT", "r1": 13, "r2": 14, "r3": 0, "e1": 0, "e2": 2, "e3": 0}, {"name": "Alvaro Goicoechea", "office": "Barcelona", "practice": "AVIATION", "position": "CONSULTANT", "r1": 16, "r2": 11, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Corina Kreidel", "office": "Brazil", "practice": "STAFF", "position": "SUPPORT", "r1": 21, "r2": 6, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Santiago Montero", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 18, "r2": 8, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Jaime Diezma", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 14, "r2": 12, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Deyanira Capellan", "office": "Barcelona", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 15, "r2": 11, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Jose Luis Rodriguez", "office": "Dubai", "practice": "AVIATION", "position": "ENGAGEMENT MANAGER", "r1": 15, "r2": 11, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Joan Miquel Vilardell", "office": "Barcelona", "practice": "MULTIMODAL", "position": "PARTNER", "r1": 19, "r2": 7, "r3": 0, "e1": 0, "e2": 0, "e3": 0}, {"name": "Alvaro Fernandez", "office": "Barcelona", "practice": "AVIATION", "position": "CONSULTANT", "r1": 11, "r2": 14, "r3": 0, "e1": 0, "e2": 2, "e3": 0}, {"name": "Manuel Gonzalez", "office": "Madrid", "practice": "AVIATION", "position": "BUSINESS ANALYST", "r1": 16, "r2": 9, "r3": 0, "e1": 1, "e2": 1, "e3": 0}, {"name": "Marc Carrera", "office": "Barcelona", "practice": "AVIATION", "position": "SR. CONSULTANT", "r1": 16, "r2": 9, "r3": 0, "e1": 2, "e2": 0, "e3": 0}, {"name": "Maria Romero", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 10, "r2": 15, "r3": 0, "e1": 0, "e2": 2, "e3": 0}, {"name": "Maria Sancho", "office": "Madrid", "practice": "STAFF", "position": "RRHH", "r1": 15, "r2": 9, "r3": 0, "e1": 2, "e2": 0, "e3": 0}, {"name": "Nacho de la Rua", "office": "Madrid", "practice": "MULTIMODAL", "position": "SR. ENGAGEMENT MANAGER", "r1": 12, "r2": 12, "r3": 0, "e1": 0, "e2": 2, "e3": 0}, {"name": "Sergio Pina", "office": "Madrid", "practice": "MULTIMODAL", "position": "BUSINESS ANALYST", "r1": 9, "r2": 15, "r3": 0, "e1": 0, "e2": 2, "e3": 0}, {"name": "Manuel Hernandez", "office": "Madrid", "practice": "MULTIMODAL", "position": "TEAM LEADER", "r1": 13, "r2": 11, "r3": 0, "e1": 0, "e2": 0, "e3": 0}, {"name": "Daniel Gordo", "office": "Barcelona", "practice": "MULTIMODAL", "position": "SR. CONSULTANT", "r1": 15, "r2": 8, "r3": 0, "e1": 3, "e2": 0, "e3": 0}, {"name": "Ciucio Ferrer Margalida", "office": "Barcelona", "practice": "AVIATION", "position": "INTERN", "r1": 12, "r2": 10, "r3": 0, "e1": 0, "e2": 2, "e3": 0}, {"name": "Jorge Perez", "office": "Madrid", "practice": "AVIATION", "position": "CONSULTANT", "r1": 14, "r2": 8, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "JAVIER RAMOS", "office": "Madrid", "practice": "MULTIMODAL", "position": "CONSULTANT", "r1": 17, "r2": 4, "r3": 0, "e1": 1, "e2": 0, "e3": 0}, {"name": "Alejandra Rivero", "office": "Barcelona", "practice": "AVIATION", "position": "CONSULTANT", "r1": 12, "r2": 8, "r3": 0, "e1": 2, "e2": 0, "e3": 0}, {"name": "Grazieli Paiva", "office": "Brazil", "practice": "STAFF", "position": "OFFICE MANAGER / ADMIN. SUPP.", "r1": 11, "r2": 7, "r3": 0, "e1": 1, "e2": 0, "e3": 0}];
+
+const OFFICE_FLAG={
+ "Barcelona":{c:"es",country:"Spain",accent:"#003478"},"Madrid":{c:"es",country:"Spain",accent:"#016FD0"},
+ "Brazil":{c:"br",country:"Brazil",accent:"#00b2a9"},"Mexico":{c:"mx",country:"Mexico",accent:"#ff9a2e"},
+ "Dubai":{c:"ae",country:"United Arab Emirates",accent:"#ff7777"},"Saudi Arabia":{c:"sa",country:"Saudi Arabia",accent:"#818e98"}};
+const flagURL=o=>"https://flagcdn.com/"+((OFFICE_FLAG[o]||{}).c||"un")+".svg";
+const SVG={
+ plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L11 19v-5.5z"/></svg>',
+ truck:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h11v9H3zm12 3h3.5L21 11v3h-6zM7 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>',
+ people:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6m8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2 19c0-3 3-5 6-5s6 2 6 5zm12.5-4.7c2 .6 3.5 2.3 3.5 4.7h4c0-3-2.6-4.8-5-4.9z"/></svg>'};
+const PRACTICE={
+ "AVIATION":{accent:"#016FD0",icon:SVG.plane},"MULTIMODAL":{accent:"#00b2a9",icon:SVG.truck},
+ "TRANSVERSAL":{accent:"#ff9a2e",icon:SVG.layers},"STAFF":{accent:"#ff7777",icon:SVG.people},
+ "TO":{accent:"#818e98",icon:SVG.layers}};
+const POS_PALETTE=["#003478","#016FD0","#00b2a9","#ff9a2e","#ff7777","#818e98","#5b8def","#bd7b43","#7a8aa0","#d65fae"];
+function initials(s){return s.replace(/[^A-Za-z ]/g,"").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"·";}
+
+let round="all", summaryDim="practice", filter={dim:null,value:null}, query="";
+
+function pts(r){ if(round==="1")return r.r1; if(round==="2")return r.r2; if(round==="3")return r.r3; return r.r1+r.r2+r.r3; }
+function exa(r){ if(round==="1")return r.e1; if(round==="2")return r.e2; if(round==="3")return r.e3; return r.e1+r.e2+r.e3; }
+function activeCol(){ return round==="1"?"r1":round==="2"?"r2":round==="3"?"r3":"total"; }
+
+function reRank(rows){
+  rows=rows.slice().sort((a,b)=>pts(b)-pts(a)||exa(b)-exa(a)||a.name.localeCompare(b.name));
+  let rank=0,prev=null;rows.forEach((r,i)=>{const k=pts(r)+"_"+exa(r);if(k!==prev){rank=i+1;prev=k;}r.rank=rank;});
+  return rows;
+}
+function groupBy(dim){
+  const m={};
+  ROWS.forEach(r=>{const k=r[dim]||"—";(m[k]=m[k]||{key:k,points:0,players:0,exact:0});m[k].points+=pts(r);m[k].players++;m[k].exact+=exa(r);});
+  return Object.values(m).map(o=>({...o,avg:o.points/o.players})).sort((a,b)=>b.avg-a.avg||b.points-a.points);
+}
+function fmt(n){return n.toLocaleString("en-US");}
+function titlecase(s){return s.toLowerCase().replace(/\b([a-z])/g,(m,c)=>c.toUpperCase());}
+
+function renderMeta(){
+  const tp=ROWS.reduce((s,r)=>s+pts(r),0),te=ROWS.reduce((s,r)=>s+exa(r),0);
+  const scope=round==="all"?"all rounds":("Round "+round);
+  document.getElementById("metabar").innerHTML=`<b>${ROWS.length}</b> players · <b>${fmt(tp)}</b> points · <b>${te}</b> exact scores · ${scope} · updated ${META.updated||""}`;
+  document.getElementById("updNote").textContent="updated "+(META.updated||"");
+}
+function renderRoundNote(){
+  const el=document.getElementById("roundnote");
+  const r1=META.r1||{played:24,total:24},r2=META.r2||{played:0,total:24},r3=META.r3||{played:0,total:24};
+  if(round==="1")el.innerHTML=`<b>Round 1 complete</b> — every team's first match (${r1.played} of ${r1.total}).`;
+  else if(round==="2")el.innerHTML=`<b>Round 2 in progress</b> — ${r2.played} of ${r2.total} matches scored so far.`;
+  else if(round==="3")el.innerHTML=`<b>Round 3 hasn't started</b> — matches ${49}-${72} aren't played yet, so these scores are all 0.`;
+  else el.innerHTML=`Showing every confirmed result so far (Round 1 done, Round 2 ${r2.played}/${r2.total}, Round 3 not started).`;
+}
+function dimVisual(dim,key,idx){
+  if(dim==="office"){const f=OFFICE_FLAG[key]||{};return{accent:f.accent||"var(--brand)",
+    head:`<img class="flag" src="${flagURL(key)}" alt="" loading="lazy" onerror="this.style.display='none'"/><div><div class="nm">${key}</div><div class="ctry">${f.country||""}</div></div>`};}
+  if(dim==="practice"){const p=PRACTICE[key]||{accent:"#5b8def",icon:SVG.layers};return{accent:p.accent,
+    head:`<span class="ic" style="--accent:${p.accent}">${p.icon}</span><div class="nm">${titlecase(key)}</div>`};}
+  const ac=POS_PALETTE[idx%POS_PALETTE.length];return{accent:ac,
+    head:`<span class="ic" style="--accent:${ac}"><b>${initials(key)}</b></span><div class="nm">${titlecase(key)}</div>`};
+}
+function renderSummary(){
+  const host=document.getElementById("cards");host.className="cards "+summaryDim;host.innerHTML="";
+  groupBy(summaryDim).forEach((g,i)=>{
+    const v=dimVisual(summaryDim,g.key,i);
+    const active=filter.dim===summaryDim&&filter.value===g.key;
+    const b=document.createElement("button");
+    b.className="card"+(active?" active":"");b.style.setProperty("--accent",v.accent);b.setAttribute("aria-pressed",active);
+    b.innerHTML=`<div class="head">${v.head}</div>
+      <div class="big">${g.avg.toFixed(1)}<small>Avg / player</small></div>
+      <div class="sub"><div>Players<b>${g.players}</b></div><div>Total<b>${fmt(g.points)}</b></div><div>Exact<b>${g.exact}</b></div></div>`;
+    b.onclick=()=>{ if(filter.dim===summaryDim&&filter.value===g.key)filter={dim:null,value:null};else filter={dim:summaryDim,value:g.key};renderAll();};
+    host.appendChild(b);
+  });
+}
+function renderFilterChip(){
+  const el=document.getElementById("filterChip");
+  if(!filter.dim){el.innerHTML="";return;}
+  const label=filter.dim==="office"?filter.value:titlecase(filter.value);
+  el.innerHTML=`<span class="fchip"><span class="k">${filter.dim}</span>${label}<span class="x" role="button" tabindex="0" aria-label="Clear filter">✕</span></span>`;
+  const x=el.querySelector(".x"),clr=()=>{filter={dim:null,value:null};renderAll();};
+  x.onclick=clr;x.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")clr();};
+}
+function renderTable(){
+  const tb=document.getElementById("tbody");tb.innerHTML="";
+  const hot=activeCol();
+  document.querySelectorAll("thead th[data-col]").forEach(th=>th.classList.toggle("hot",th.dataset.col===hot));
+  let list=ROWS.filter(r=>!filter.dim||r[filter.dim]===filter.value);
+  if(query)list=list.filter(r=>r.name.toLowerCase().includes(query));
+  list=list.slice().sort((a,b)=>a.rank-b.rank||pts(b)-pts(a)||a.name.localeCompare(b.name));
+  const noFilter=!filter.dim&&!query;
+  document.getElementById("count").textContent="Showing "+list.length+" of "+ROWS.length+" players";
+  if(!list.length){tb.innerHTML='<tr><td colspan="10" class="empty">No players match.</td></tr>';return;}
+  list.forEach(r=>{
+    const pod=(noFilter&&r.rank<=3&&pts(r)>0)?(" p"+r.rank):"";
+    const tot=r.r1+r.r2+r.r3;
+    const tr=document.createElement("tr");tr.className=pod.trim();
+    tr.innerHTML=`<td class="num rk">${r.rank}</td>
+      <td><span class="pname">${pod?'<span class="medal"></span>':''}${r.name}</span></td>
+      <td class="coloff"><span class="off"><img src="${flagURL(r.office)}" alt="" loading="lazy" onerror="this.style.display='none'"/>${r.office}</span></td>
+      <td class="colprac"><span class="tag2">${titlecase(r.practice)}</span></td>
+      <td class="colpos"><span class="tag2">${titlecase(r.position)}</span></td>
+      <td class="num rcell colr ${hot==='r1'?'hot':''}">${r.r1}</td>
+      <td class="num rcell colr ${hot==='r2'?'hot':''}">${r.r2}</td>
+      <td class="num rcell colr ${hot==='r3'?'hot':''}">${r.r3}</td>
+      <td class="num tot ${hot==='total'?'hot':''}">${tot}</td>
+      <td class="num ex">${exa(r)}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderAll(){ROWS=reRank(ROWS);renderMeta();renderRoundNote();renderSummary();renderFilterChip();renderTable();}
+document.getElementById("rseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#rseg button").forEach(x=>x.classList.toggle("on",x===b));round=b.dataset.r;renderAll();});
+document.getElementById("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));summaryDim=b.dataset.dim;renderSummary();});
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderTable();});
+function boot(){renderAll();
+  document.getElementById("liveHint").innerHTML=SHEET_CSV_URL?'Live source connected.':'Showing the built-in snapshot. To auto-update from a Google Sheet, set <b>SHEET_CSV_URL</b> at the top of the page script.';}
+function parseCSV(t){const rows=[];let i=0,f="",row=[],q=false;
+  while(i<t.length){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}
+    else{if(ch==='"')q=true;else if(ch===','){row.push(f);f="";}else if(ch==='\n'){row.push(f);rows.push(row);row=[];f="";}else if(ch!=='\r')f+=ch;}
+    i++;}
+  if(f.length||row.length){row.push(f);rows.push(row);}return rows;}
+async function loadLive(){
+  if(!SHEET_CSV_URL){boot();return;}
+  try{const res=await fetch(SHEET_CSV_URL,{cache:"no-store"});const grid=parseCSV(await res.text()).filter(r=>r.some(c=>c.trim()!==""));
+    const h=grid[0].map(x=>x.trim().toLowerCase());
+    const idx=n=>h.indexOf(n);
+    const iN=idx("name"),iO=idx("office"),iPr=idx("practice"),iPo=idx("position"),i1=idx("r1")>=0?idx("r1"):idx("round 1"),i2=idx("r2")>=0?idx("r2"):idx("round 2"),i3=idx("r3")>=0?idx("r3"):idx("round 3"),iE=idx("exact");
+    if(iN<0)throw new Error("missing name column");
+    const num=(r,i)=>+(i>=0?(r[i]||0):0)||0;
+    const live=grid.slice(1).map(r=>({name:(r[iN]||"").trim(),office:(iO>=0?r[iO]:"").trim()||"—",practice:(iPr>=0?r[iPr]:"").trim()||"—",position:(iPo>=0?r[iPo]:"").trim()||"—",r1:num(r,i1),r2:num(r,i2),r3:num(r,i3),e1:0,e2:0,e3:iE>=0?num(r,iE):0})).filter(r=>r.name);
+    if(live.length){ROWS=live;const c=document.getElementById("srcChip");c.className="chip live";document.getElementById("srcTxt").textContent="Live";}
+  }catch(e){console.warn("Live load failed, using snapshot:",e);}
+  boot();
+}
+loadLive();
+</script>
+</body>
+</html>
